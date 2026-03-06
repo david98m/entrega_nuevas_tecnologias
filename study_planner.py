@@ -42,3 +42,30 @@ def login():
         elif opcion == "3":
             print("Gracias por usar StudyPlanner. ¡Hasta luego!")
             break
+
+def registrar_tarea():
+    print("\n--- Registro de Nueva Tarea ---")
+    materia = input("Materia: ")
+    tarea = input("Descripción de la tarea: ")
+    fecha = input("Fecha de entrega: ")
+    pendientes.append({"materia": materia, "tarea": tarea, "fecha": fecha, "entregado": False})
+    print(f"Tarea guardada.")
+
+def mostrar_tareas():
+    if not pendientes:
+        print("\n No tienes tareas pendientes.")
+        return
+    print("\n--- LISTA DE TRABAJOS ---")
+    for i, item in enumerate(pendientes):
+        estado = "ENTREGADO" if item["entregado"] else "PENDIENTE"
+        print(f"{i + 1}. [{item['materia']}] {item['tarea']} - {estado}")
+
+def marcar_entregado():
+    mostrar_tareas()
+    if not pendientes: return
+    try:
+        indice = int(input("\nNúmero de tarea completada: ")) - 1
+        if 0 <= indice < len(pendientes):
+            pendientes[indice]["entregado"] = True
+            print("¡Completada!")
+    except ValueError: print("Dato inválido.")      
