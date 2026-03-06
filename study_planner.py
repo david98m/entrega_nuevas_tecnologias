@@ -25,4 +25,20 @@ def iniciar_sesion():
     print(" Usuario o contraseña incorrectos. intetelo de nuevo.")
     return False
 
-# prueba de commit
+def login():
+    while True:
+        print("\n=== BIENVENIDO A STUDYPLANNER ===")
+        print("1. Iniciar Sesión")
+        print("2. Registrarse")
+        print("3. Salir")
+        
+        opcion = input("Elija una opción: ")
+        
+        if opcion == "1":
+            if iniciar_sesion():
+                menu_estudio() 
+        elif opcion == "2":
+            registrar_usuario()
+        elif opcion == "3":
+            print("Gracias por usar StudyPlanner. ¡Hasta luego!")
+            break
