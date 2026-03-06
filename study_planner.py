@@ -68,4 +68,17 @@ def marcar_entregado():
         if 0 <= indice < len(pendientes):
             pendientes[indice]["entregado"] = True
             print("¡Completada!")
-    except ValueError: print("Dato inválido.")      
+    except ValueError: print("Dato inválido.")
+
+def menu_estudio():
+    while True:
+        print("\n--- MENU STUDYPLANNER ---")
+        print("1. Registrar Trabajo")
+        print("2. Ver Tareas")
+        print("3. Marcar Entregada")
+        print("4. Cerrar Sesión")
+        op = input("Seleccione: ")
+        if op == "1": registrar_tarea()
+        elif op == "2": mostrar_tareas()
+        elif op == "3": marcar_entregado()
+        elif op == "4": break
