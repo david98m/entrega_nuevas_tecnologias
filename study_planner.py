@@ -82,3 +82,5 @@ def menu_estudio():
         elif op == "2": mostrar_tareas()
         elif op == "3": marcar_entregado()
         elif op == "4": break
+
+if __name__ == "__main__":    login()        
